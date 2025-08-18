@@ -48,11 +48,31 @@ function createHero(heroTitle) {
   content.appendChild(hero);
 }
 
+// Helper - footer
+
+function createFooter() {
+  if (document.querySelector("#footer")) {
+    document.querySelector("#footer").remove();
+  }
+
+  const footer = document.createElement("div");
+  footer.setAttribute("id", "footer");
+  footer.textContent = `Gelatiah — Keeping the world cool, one impossible scoop at a time.`;
+  document.body.appendChild(footer);
+}
+
 const homeTab = (function () {
   function populate() {
     clearContent();
-    createHero("Home");
+    createHero("Where Time Freezes So Flavor Doesn’t.");
+
+    const slogan = document.createElement("div");
+    slogan.textContent = `Three generations, seven continents, one un-melting promise: the smoothest, slowest-churned gelato on earth.`;
+    slogan.classList.add("slogan");
+    content.appendChild(slogan);
+
     document.body.appendChild(content);
+    createFooter();
   }
   return { populate };
 })();
@@ -106,6 +126,7 @@ const aboutTab = (function () {
     createTimelinePoint("1904 – St. Louis World’s Fair", contentTemp);
     content.appendChild(timeline);
     document.body.appendChild(content);
+    createFooter();
   }
   return { populate };
 })();
@@ -114,13 +135,35 @@ const menuTab = (function () {
   function populate() {
     clearContent();
     createHero("Menu");
+
+    const featured = document.createElement("div");
+    const featuredTitle = document.createElement("p");
+    const featuredContainer = document.createElement("div");
+
+    featuredTitle.textContent = "Featured flavors";
+    featuredTitle.classList.add("title-feature");
+    featuredContainer.classList.add("container-featured");
+
+    for (let i = 0; i < 8; i++) {
+      let item = document.createElement("div");
+      item.classList.add("item-featured");
+      let itemDescription = document.createElement("div");
+      itemDescription.textContent = `Flavor #${i + 1}`;
+      item.appendChild(itemDescription);
+      featuredContainer.appendChild(item);
+    }
+
+    featured.appendChild(featuredTitle);
+    featured.appendChild(featuredContainer);
+    content.appendChild(featured);
     document.body.appendChild(content);
+    createFooter();
   }
   return { populate };
 })();
 
 // Load default tab
-document.addEventListener("DOMContentLoaded", menuTab.populate);
+document.addEventListener("DOMContentLoaded", homeTab.populate);
 
 btnHome.addEventListener("click", homeTab.populate);
 btnMenu.addEventListener("click", menuTab.populate);

@@ -159,8 +159,66 @@ header nav {
   font-weight: 600;
 }
 
+.history {
+  padding: 0.7rem 0;
+}
+
 .timeline-content {
   margin: 0.5rem 1rem;
   padding-left: 0.5rem;
   border-left: 2px solid #422800;
+}
+
+.slogan {
+  padding: 1rem 5rem;
+  opacity: 0.7;
+}
+
+.title-feature {
+  text-align: center;
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: #422800;
+  letter-spacing: 1px;
+  padding: 2rem;
+}
+
+.container-featured {
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.item-featured {
+  width: 15rem;
+  height: 7rem;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  /* Copy button style */
+
+  background-color: #fbeee0;
+  border: 2px solid #422800;
+  border-radius: 30px;
+  box-shadow: #422800 4px 4px 0 0;
+  color: #422800;
+  font-weight: 600;
+  font-size: 18px;
+  padding: 0 18px;
+  line-height: 50px;
+  text-align: center;
+  text-decoration: none;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+
+#footer {
+  padding: 1.5rem 0 3rem;
+  color: #422800;
+  letter-spacing: 0.5ch;
+  font-size: 0.9rem;
 }
