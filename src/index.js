@@ -1,5 +1,4 @@
 import "./styles.css";
-console.log("Working");
 
 // Create header, nested nav, and nav buttons
 const header = document.createElement("header");
@@ -7,7 +6,6 @@ const nav = document.createElement("nav");
 const btnHome = document.createElement("button");
 const btnMenu = document.createElement("button");
 const btnAbout = document.createElement("button");
-const timeline = document.createElement("div");
 
 btnHome.textContent = "Home";
 btnMenu.textContent = "Menu";
@@ -18,7 +16,6 @@ btnAbout.classList.add("btn-nav");
 btnHome.setAttribute("role", "button");
 btnMenu.setAttribute("role", "button");
 btnAbout.setAttribute("role", "button");
-timeline.setAttribute("id", "timeline");
 
 // Add header and nav to the DOM
 nav.appendChild(btnHome);
@@ -30,6 +27,10 @@ document.body.appendChild(header);
 // Create #content div
 const content = document.createElement("div");
 content.setAttribute("id", "content");
+
+function clearContent() {
+  content.innerHTML = "";
+}
 
 // Helper - hero
 function createHero(heroTitle) {
@@ -48,7 +49,19 @@ function createHero(heroTitle) {
 }
 
 const homeTab = (function () {
-  content.innerHTML = "";
+  function populate() {
+    clearContent();
+    createHero("Home");
+    document.body.appendChild(content);
+  }
+  return { populate };
+})();
+
+const aboutTab = (function () {
+  clearContent();
+  const timeline = document.createElement("div");
+  timeline.setAttribute("id", "timeline");
+
   // Helper - timeline
   function createTimelinePoint(title, content) {
     if (title && content) {
@@ -72,10 +85,10 @@ const homeTab = (function () {
   }
 
   function populate() {
-    content.innerHTML = "";
+    clearContent();
     timeline.innerHTML = "";
 
-    createHero("Welcome to Gelatiah");
+    createHero("About Gelatiah");
 
     let contentTemp = `In the back room of a candle-maker's shop on the foggy docks of
               Port Churnwell, young Gelatiah accidentally leaves a pail of
@@ -99,21 +112,16 @@ const homeTab = (function () {
 
 const menuTab = (function () {
   function populate() {
-    content.innerHTML = "";
+    clearContent();
     createHero("Menu");
+    document.body.appendChild(content);
   }
   return { populate };
 })();
 
-const aboutTab = (function () {
-  function populate() {
-    content.innerHTML = "";
-    createHero("About");
-  }
-  return { populate };
-})();
+// Load default tab
+document.addEventListener("DOMContentLoaded", menuTab.populate);
 
-document.addEventListener("DOMContentLoaded", homeTab.populate);
 btnHome.addEventListener("click", homeTab.populate);
 btnMenu.addEventListener("click", menuTab.populate);
 btnAbout.addEventListener("click", aboutTab.populate);
